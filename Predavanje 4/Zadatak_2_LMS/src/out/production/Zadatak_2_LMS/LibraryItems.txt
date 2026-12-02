@@ -1,0 +1,5 @@
+BOOK,Java Programming,B001,John Doe
+MAGAZINE,Tech Monthly,M001,23
+BOOK,Effective Java,B002,Joshua Bloch
+MAGAZINE,Science Weekly,M002,45
+NEWSPAPER,Daily News,N001,02.12.2026
