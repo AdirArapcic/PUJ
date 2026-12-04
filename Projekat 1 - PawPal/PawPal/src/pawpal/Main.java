@@ -1,17 +1,26 @@
 
 package pawpal;
 
-import com.mongodb.client.MongoDatabase;
-import org.bson.Document;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
 
-        MongoDatabase database = MongoDBConnection.getDatabase();
+        DogManager manager = new DogManager();
 
-        database.runCommand(new Document("ping", 1));
+        Dog dog = new Dog("Test", 3, "Mješanac",
+                "U skloništu", "Srednji");
 
-        System.out.println("Uspjesno povezivanje!");
-        System.out.println(database.getName());
+        manager.addDog(dog);
+
+        ArrayList<Dog> list = manager.getAllDogs();
+
+        for (Dog d : list) {
+            System.out.println(d.getName());
+            System.out.println(d.getAge());
+            System.out.println(d.getBreed());
+            System.out.println(d.getStatus());
+            System.out.println(d.getSize());
+        }
     }
 }

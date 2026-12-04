@@ -1,4 +1,5 @@
 package pawpal;
+import org.bson.Document;
 
 public class Dog {
     private String name;
@@ -34,4 +35,13 @@ public class Dog {
     public String getSize() {
         return size;
     }
+
+
+public Document toDocument() {
+    return new Document("name", name)
+            .append("age", age)
+            .append("breed", breed)
+            .append("status", status)
+            .append("size", size);
+}
 }
