@@ -86,9 +86,9 @@
         </constraints>
         <properties>
           <model>
-            <item value="U sklonistu"/>
+            <item value="U skloništu"/>
             <item value="Udomljen"/>
-            <item value="Na lijecenju"/>
+            <item value="Na liječenju"/>
           </model>
         </properties>
       </component>
@@ -202,14 +202,19 @@
           </component>
         </children>
       </grid>
-      <component id="64724" class="javax.swing.JTable" binding="dogTable">
+      <scrollpane id="994fa">
         <constraints>
-          <grid row="7" column="0" row-span="1" col-span="2" vsize-policy="6" hsize-policy="6" anchor="0" fill="3" indent="0" use-parent-layout="false">
-            <preferred-size width="150" height="50"/>
-          </grid>
+          <grid row="7" column="0" row-span="1" col-span="2" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
-      </component>
+        <border type="none"/>
+        <children>
+          <component id="64724" class="javax.swing.JTable" binding="dogTable">
+            <constraints/>
+            <properties/>
+          </component>
+        </children>
+      </scrollpane>
     </children>
   </grid>
 </form>

@@ -230,6 +230,7 @@ public class PawPalForm {
             Dog d = list.get(row);
 
             if (d.getStatus().equals("Udomljen")) {
+                adoptRow = -1;
                 JOptionPane.showMessageDialog(null,
                         "Pas je vec udomljen!");
                 return;
@@ -243,6 +244,7 @@ public class PawPalForm {
                 return;
             }
 
+            adoptRow = -1;
             boolean updated = manager.updateDog(
                     d.getId(),
                     d.getName(),
@@ -321,5 +323,9 @@ public class PawPalForm {
     }
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    private void createUIComponents() {
+        // TODO: place custom component creation code here
     }
 }

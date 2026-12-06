@@ -17,6 +17,18 @@ public class DogManager {
     public DogManager() {
         MongoDatabase db = MongoDBConnection.getDatabase();
         collection = db.getCollection("dogs");
+
+        int total = 0;
+        for (Dog d : getAllDogs()) {
+            total++;
+        }
+
+        if (total == 0) {
+            addDog(new Dog("Rex", 3, "Mješanac", "U skloništu", "Srednji"));
+            addDog(new Dog("Luna", 2, "Labrador", "U skloništu", "Veliki"));
+            addDog(new Dog("Boris", 7, "Mješanac", "U skloništu", "Srednji"));
+            addDog(new Dog("Zara", 1, "Husky", "U skloništu", "Veliki"));
+        }
     }
 
     // Dodavanje psa u bazu
@@ -33,11 +45,19 @@ public class DogManager {
         while (cursor.hasNext()) {
             Document d = cursor.next();
 
+            String status = d.getString("status");
+            if ("U sklonistu".equals(status)) {
+                status = "U sklonistu";
+            }
+            if ("Na lijecenju".equals(status)) {
+                status = "Na lijecenju";
+            }
+
             Dog dog = new Dog(
                     d.getString("name"),
                     d.getInteger("age"),
                     d.getString("breed"),
-                    d.getString("status"),
+                    status,
                     d.getString("size")
             );
 
