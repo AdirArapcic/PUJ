@@ -1,7 +1,8 @@
 package pawpal;
 import org.bson.Document;
-
+import org.bson.types.ObjectId;
 public class Dog {
+    private ObjectId id;
     private String name;
     private int age;
     private String breed;
@@ -36,6 +37,9 @@ public class Dog {
         return size;
     }
 
+    public ObjectId getId() { return id; }
+
+    public void setId(ObjectId id) { this.id = id; }
 
 public Document toDocument() {
     return new Document("name", name)

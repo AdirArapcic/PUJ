@@ -6,6 +6,9 @@ import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 import java.util.ArrayList;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
+import org.bson.types.ObjectId;
 
 public class DogManager {
 
@@ -30,15 +33,52 @@ public class DogManager {
         while (cursor.hasNext()) {
             Document d = cursor.next();
 
-            list.add(new Dog(
+            Dog dog = new Dog(
                     d.getString("name"),
                     d.getInteger("age"),
                     d.getString("breed"),
                     d.getString("status"),
                     d.getString("size")
-            ));
+            );
+
+            dog.setId(d.getObjectId("_id"));
+            list.add(dog);
         }
 
         return list;
+    }
+    public boolean updateDog(ObjectId id, String name,
+                             int age, String breed,
+                             String status, String size) {
+
+        var rezultat = collection.updateOne(
+                Filters.eq("_id", id),
+                Updates.combine(
+                        Updates.set("name", name),
+                        Updates.set("age", age),
+                        Updates.set("breed", breed),
+                        Updates.set("status", status),
+                        Updates.set("size", size)
+                )
+        );
+
+        if (rezultat.getMatchedCount() > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // Brisanje psa iz baze prema ID-u
+    public boolean deleteDog(ObjectId id) {
+        var rezultat = collection.deleteOne(
+                Filters.eq("_id", id)
+        );
+
+        if (rezultat.getDeletedCount() > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

@@ -87,9 +87,7 @@
         <properties>
           <model>
             <item value="U sklonistu"/>
-            <item value=""/>
             <item value="Udomljen"/>
-            <item value=""/>
             <item value="Na lijecenju"/>
           </model>
         </properties>
@@ -109,9 +107,7 @@
         <properties>
           <model>
             <item value="Mali"/>
-            <item value=""/>
             <item value="Srednji"/>
-            <item value=""/>
             <item value="Veliki"/>
           </model>
         </properties>
@@ -132,11 +128,6 @@
               <text value="Upisi psa"/>
             </properties>
           </component>
-          <vspacer id="cd5a7">
-            <constraints>
-              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false"/>
-            </constraints>
-          </vspacer>
           <component id="dc0f6" class="javax.swing.JButton" binding="updateButton">
             <constraints>
               <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
@@ -199,6 +190,14 @@
             </constraints>
             <properties>
               <text value="Ukupno pasa: 0"/>
+            </properties>
+          </component>
+          <component id="d28da" class="javax.swing.JButton" binding="loadButton">
+            <constraints>
+              <grid row="3" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <text value="Ucitaj psa"/>
             </properties>
           </component>
         </children>
