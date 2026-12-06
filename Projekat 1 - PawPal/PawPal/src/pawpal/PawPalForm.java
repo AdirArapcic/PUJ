@@ -31,6 +31,9 @@ public class PawPalForm {
     private DogManager manager;
     private ArrayList<Dog> list;
     private int loadedRow = -1;
+    private int adoptRow = -1;
+    private int deleteRow = -1;
+    private int updateRow = -1;
 
     public PawPalForm() {
         manager = new DogManager();
@@ -39,6 +42,9 @@ public class PawPalForm {
         updateSummary();
 
         addButton.addActionListener(e -> {
+            deleteRow = -1;
+            updateRow = -1;
+            adoptRow = -1;
             try {
                 String name = nameField.getText();
                 int age = Integer.parseInt(ageField.getText());
@@ -75,12 +81,18 @@ public class PawPalForm {
             }
         });
         clearButton.addActionListener(e -> {
+            deleteRow = -1;
+            updateRow = -1;
+            adoptRow = -1;
             nameField.setText("");
             ageField.setText("");
             breedField.setText("");
             loadedRow = -1;
         });
         loadButton.addActionListener(e -> {
+            deleteRow = -1;
+            updateRow = -1;
+            adoptRow = -1;
 
             int row = dogTable.getSelectedRow();
 
@@ -102,9 +114,12 @@ public class PawPalForm {
         });
 
         updateButton.addActionListener(e -> {
+            deleteRow = -1;
+            adoptRow = -1;
             int row = dogTable.getSelectedRow();
 
             if (row == -1 || row != loadedRow) {
+                updateRow = -1;
                 JOptionPane.showMessageDialog(null,
                         "Prvo odaberite i ucitajte psa!");
                 return;
@@ -131,6 +146,14 @@ public class PawPalForm {
 
                 Dog d = list.get(row);
 
+                if (updateRow != row) {
+                    updateRow = row;
+                    JOptionPane.showMessageDialog(null,
+                            "Ponovo kliknite Azuriraj za potvrdu!");
+                    return;
+                }
+
+                updateRow = -1;
                 boolean updated = manager.updateDog(
                         d.getId(), name, age, breed, status, size);
 
@@ -156,6 +179,8 @@ public class PawPalForm {
         });
 
         deleteButton.addActionListener(e -> {
+            updateRow = -1;
+            adoptRow = -1;
             int row = dogTable.getSelectedRow();
 
             if (row == -1) {
@@ -164,6 +189,14 @@ public class PawPalForm {
                 return;
             }
 
+            if (deleteRow != row) {
+                deleteRow = row;
+                JOptionPane.showMessageDialog(null,
+                        "Jeste li sigurni da želite izbrisati ovaj karton? Ponovo kliknite Brisi za potvrdu ili Ocisti za odustajanje.");
+                return;
+            }
+
+            deleteRow = -1;
             Dog d = list.get(row);
             boolean deleted = manager.deleteDog(d.getId());
 
@@ -182,10 +215,65 @@ public class PawPalForm {
                         "Pas nije pronadjen!");
             }
         });
+        adoptButton.addActionListener(e -> {
+            deleteRow = -1;
+            updateRow = -1;
+
+            int row = dogTable.getSelectedRow();
+
+            if (row == -1) {
+                JOptionPane.showMessageDialog(null,
+                        "Prvo odaberite psa!");
+                return;
+            }
+
+            Dog d = list.get(row);
+
+            if (d.getStatus().equals("Udomljen")) {
+                JOptionPane.showMessageDialog(null,
+                        "Pas je vec udomljen!");
+                return;
+            }
+
+            if (adoptRow != row) {
+                adoptRow = row;
+
+                JOptionPane.showMessageDialog(null,
+                        "Ponovo kliknite Udomi psa za potvrdu!");
+                return;
+            }
+
+            boolean updated = manager.updateDog(
+                    d.getId(),
+                    d.getName(),
+                    d.getAge(),
+                    d.getBreed(),
+                    "Udomljen",
+                    d.getSize()
+            );
+
+            if (updated) {
+                loadDataIntoTable();
+                updateSummary();
+
+                nameField.setText("");
+                ageField.setText("");
+                breedField.setText("");
+
+                JOptionPane.showMessageDialog(null,
+                        "Pas uspjesno udomljen!");
+            } else {
+                JOptionPane.showMessageDialog(null,
+                        "Pas nije pronadjen!");
+            }
+        });
     }
 
     private void loadDataIntoTable() {
         loadedRow = -1;
+        deleteRow = -1;
+        updateRow = -1;
+        adoptRow = -1;
         list = manager.getAllDogs();
 
         DefaultTableModel model = new DefaultTableModel();
