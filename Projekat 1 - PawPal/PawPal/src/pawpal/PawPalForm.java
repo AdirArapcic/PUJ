@@ -3,6 +3,8 @@ package pawpal;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class PawPalForm {
     private JPanel mainPanel;
@@ -192,7 +194,7 @@ public class PawPalForm {
             if (deleteRow != row) {
                 deleteRow = row;
                 JOptionPane.showMessageDialog(null,
-                        "Jeste li sigurni da želite izbrisati ovaj karton? Ponovo kliknite Brisi za potvrdu ili Ocisti za odustajanje.");
+                        "Jeste li sigurni da zx`elite izbrisati ovaj karton? Ponovo kliknite Brisi za potvrdu ili Ocisti za odustajanje.");
                 return;
             }
 
@@ -269,6 +271,70 @@ public class PawPalForm {
                         "Pas nije pronadjen!");
             }
         });
+        exportButton.addActionListener(e -> {
+
+            int total = 0;
+            int shelter = 0;
+            int adopted = 0;
+            int treatment = 0;
+
+            int small = 0;
+            int medium = 0;
+            int large = 0;
+
+            ArrayList<Dog> list = manager.getAllDogs();
+
+            for (Dog d : list) {
+                    total = total + 1;
+
+                if (d.getStatus().equals("U sklonistu")) {
+                    shelter = shelter + 1;
+                }
+
+                if (d.getStatus().equals("Udomljen")) {
+                    adopted  = adopted + 1;
+                }
+
+                if (d.getStatus().equals("Na lijecenju")) {
+                    treatment = treatment + 1;
+                }
+
+                if (d.getSize().equals("Mali")) {
+                    small  = small + 1;
+                }
+
+                if (d.getSize().equals("Srednji")) {
+                    medium  = medium + 1;
+                }
+
+                if (d.getSize().equals("Veliki")) {
+                    large = large + 1;
+                }
+            }
+
+            String report = "Ukupno pasa: " + total + "\n"
+                    + "U skloništu: " + shelter + "\n"
+                    + "Udomljeni: " + adopted + "\n"
+                    + "Na liječenju: " + treatment + "\n\n"
+                    + "Po veličini:\n"
+                    + "Mali: " + small + "\n"
+                    + "Srednji: " + medium + "\n"
+                    + "Veliki: " + large;
+
+            String filePath = "PawPal_izvjestaj.txt";
+
+            try (FileWriter writer = new FileWriter(filePath)) {
+                writer.write(report);
+
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "Greska pri pisanju datoteke!");
+                return;
+            }
+
+            JOptionPane.showMessageDialog(null,
+                    "Izvjestaj uspjesno spremljen!");
+        });
     }
 
     private void loadDataIntoTable() {
@@ -308,7 +374,7 @@ public class PawPalForm {
         for (Dog d : list) {
             total++;
 
-            if (d.getStatus().equals("U skloništu")) {
+            if (d.getStatus().equals("U sklonistu")) {
                 shelter++;
             }
 
@@ -326,6 +392,5 @@ public class PawPalForm {
     }
 
     private void createUIComponents() {
-        // TODO: place custom component creation code here
     }
 }
