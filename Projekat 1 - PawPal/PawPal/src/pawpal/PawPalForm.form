@@ -86,9 +86,9 @@
         </constraints>
         <properties>
           <model>
-            <item value="U skloništu"/>
+            <item value="U sklonistu"/>
             <item value="Udomljen"/>
-            <item value="Na liječenju"/>
+            <item value="Na lijecenju"/>
           </model>
         </properties>
       </component>

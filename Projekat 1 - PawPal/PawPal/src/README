@@ -1,0 +1,85 @@
+# PawPal Kartoteka
+
+## Opis projekta
+
+PawPal Kartoteka je aplikacija za vodjenje evidencije pasa
+u sklonistu. Aplikacija omogucava unos, pregled, azuriranje,
+brisanje i udomljavanje pasa.
+
+Projekat je napravljen u sklopu predmeta Programiranje u Javi.
+
+## Koristene tehnologije
+
+- Java
+- IntelliJ IDEA
+- Java Swing (GUI Designer)
+- MongoDB
+- MongoDB Compass
+- Git i GitHub
+
+## Funkcionalnosti
+
+- Dodavanje novog psa
+- Prikaz svih pasa u tabeli
+- Ucitavanje podataka odabranog psa
+- Azuriranje podataka
+- Brisanje psa uz potvrdu
+- Udomljavanje psa
+- Validacija unesenih podataka
+- Prikaz statistike pasa
+- Export izvjestaja u TXT datoteku
+
+## Struktura projekta
+
+- Dog.java - predstavlja objekat psa i njegove atribute.
+- DogManager.java - upravljanje podacima pasa u bazi.
+- MongoDBConnection.java - povezivanje sa MongoDB bazom.
+- PawPalForm.java - logika grafickog interfejsa.
+- PawPalForm.form - dizajn grafickog interfejsa.
+- Main.java - pokretanje aplikacije.
+
+## Pokretanje aplikacije
+
+1. Preuzeti projekat sa GitHuba.
+2. Otvoriti projekat u IntelliJ IDEA.
+3. Podesiti Java SDK i MongoDB Java Driver biblioteke.
+4. Pokrenuti lokalni MongoDB server.
+5. Pokrenuti Main.java.
+
+Adresa MongoDB servera: mongodb://localhost:27017
+
+Naziv baze: pawpalDB
+
+Naziv kolekcije: dogs
+
+Ako je kolekcija prazna, aplikacija dodaje cetiri pocetna psa.
+
+## Nacin koristenja
+
+Za dodavanje psa potrebno je unijeti ime, dob, pasminu,
+status i velicinu, a zatim kliknuti Upisi psa.
+
+Za azuriranje je potrebno odabrati psa iz tabele,
+kliknuti Ucitaj psa i promijeniti njegove podatke.
+Azuriranje se potvrdjuje ponovnim klikom.
+
+Brisanje i udomljavanje takodjer zahtijevaju potvrdu
+ponovnim klikom na odgovarajuce dugme.
+
+Klikom na Export kreira se datoteka
+PawPal_izvjestaj.txt sa statistikom pasa.
+
+## Literatura i izvori
+
+- Auditorne vjezbe - Dog Shelter Management
+- Auditorne vjezbe - Employee Management System
+- Laboratorijska vjezba FinanceApp
+- MongoDB uputstvo - sedmica 7
+- Predavanje 6 - Java Swing
+- Dodatni video tutorijal za FileWriter
+
+## Autor
+
+Adir Arapcic
+Predmet: Programiranje u Javi
+Akademska godina: 2026/2027
